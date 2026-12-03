@@ -244,6 +244,7 @@
   .frame.video{background:#000;box-shadow:0 1px 0 rgba(21,20,15,.04),0 18px 38px -22px rgba(21,20,15,.64)}
   .frame.video::before,.frame.video::after{display:none}
   .frame.video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+  .frame.tall{aspect-ratio:9/16;max-width:340px}
   .frame.still{background:#000;box-shadow:0 1px 0 rgba(21,20,15,.04),0 18px 38px -22px rgba(21,20,15,.64)}
   .frame.still::before,.frame.still::after{display:none}
   .frame.still img{display:block;width:100%;height:100%;object-fit:cover}
@@ -261,6 +262,7 @@
   .clip-title{font-size:clamp(1.12rem,2.5vw,1.34rem);font-weight:800;margin:8px 0 6px;line-height:1.4}
   .clip-meta{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin-bottom:14px}
   .clip-desc{font-size:14px;color:var(--ink-2);line-height:1.8}
+  .clip-desc+.clip-desc{margin-top:10px}
   .clip-note{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em;line-height:1.75;margin:-6px 0 14px;padding-left:9px;border-left:2px solid var(--accent-dim)}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
   .tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);padding:4px 9px;border-radius:2px;background:rgba(251,249,244,.54)}
@@ -295,7 +297,7 @@
   .skill{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line);padding:7px 13px;border-radius:2px;background:rgba(251,249,244,.66);transition:border-color .2s,color .2s,transform .2s}
   .skill:hover{border-color:var(--accent-dim);color:var(--ink);transform:translateY(-1px)}
   .note{font-size:12.5px;color:var(--faint);margin-top:22px;line-height:1.8;max-width:72ch}
-  .note code{font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--panel);padding:1px 5px}
+  .note code,.clip-desc code{font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--panel);padding:1px 5px}
 
   footer{
     margin-top:clamp(70px,10vw,116px);border-top:2px solid var(--ink);
@@ -491,9 +493,38 @@
     <section id="aigc" class="reveal">
       <div class="sec-head">
         <h2>AIGC 短片<span class="en">AIGC FILMS</span></h2>
-        <span class="tc">REEL 02 / 03 CLIPS</span>
+        <span class="tc">REEL 02 / 04 CLIPS</span>
       </div>
-      <p class="sec-note">即梦 / 可灵 / Coze 生成素材 + 实拍，进 Pr / Ae 完成剪辑，配音走 MiniMax。成片与工程素材统一存于百度网盘。</p>
+      <p class="sec-note">分两类：替品牌做的，和自己想做的。前者要在指定的时长、署名和素材规则里把片子做完；后者自己选题。生成走即梦 / 可灵 / Wan，进 Pr / Ae 完成剪辑与声音，配音走 MiniMax。</p>
+
+      <div class="group-head">
+        <span class="gh-label">品牌短片 · QODER</span>
+        <span class="gh-line" aria-hidden="true"></span>
+        <span class="gh-note">VERTICAL 9:16 · OFFICIAL SIGN-OFF</span>
+      </div>
+
+      <article class="clip reveal">
+        <div class="frame video tall">
+          <video controls playsinline preload="metadata"
+                 poster="works/qdaya-chuanyue-cover.jpg"
+                 src="works/qdaya-chuanyue-1080p.mp4"
+                 aria-label="《穿越Q达鸭》Qoder 竖版品牌短片：Q达鸭从一台老 CRT 屏幕爬进办公室，全片 30 秒"></video>
+        </div>
+        <div class="clip-body">
+          <div class="clip-no">AIGC 01 / 品牌短片</div>
+          <h3 class="clip-title">《穿越Q达鸭》· Qoder 品牌短片</h3>
+          <div class="clip-meta">1080×1920 / 30.0 秒 / 900 帧 · 7 镜 · Wan 3.0 首帧生视频 · 站内可直接播放</div>
+          <p class="clip-desc">一台老 CRT 在深夜亮起来，Q达鸭顶破屏幕爬进办公室：走过一排排还亮着的工位，被点赞气泡追着跑，最后踩上 Qoder 键帽，回头挑眉竖起大拇指。7 个镜头全部由 Wan 3.0 首帧生视频产出，成片 94% 以上的帧是纯生成画面——30 秒里没有一个实拍镜头。</p>
+          <p class="clip-desc">花时间最多的是声音。BGM 用 Suno 5 生成，再按镜头做三段音量自动化；20 条音效没有一条来自素材站——脚步、CRT 开机嗡鸣与雪花底噪、气泡的上行音阶、键盘、whoosh 全部用 ffmpeg 的 <code>aevalsrc</code> / <code>anoisesrc</code> 合成，36 次贴音逐一排到帧上。每个转场都抽帧核过，片尾挂的是 Qoder × Flova × 阿里云 的官方署名卡。</p>
+          <div class="tags"><span class="tag">Wan 3.0 首帧生视频</span><span class="tag">逐事件贴音</span><span class="tag">9:16 竖屏</span><span class="tag">单人全流程</span></div>
+        </div>
+      </article>
+
+      <div class="group-head">
+        <span class="gh-label">自主创作 · SELF-INITIATED</span>
+        <span class="gh-line" aria-hidden="true"></span>
+        <span class="gh-note">选自己的题 · 练叙事</span>
+      </div>
 
       <article class="clip reveal">
         <div class="frame video">
@@ -503,7 +534,7 @@
                  aria-label="《收声》AIGC 短片：录音师走夜城收声，全长 58 秒"></video>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 01 / 声音叙事</div>
+          <div class="clip-no">AIGC 02 / 声音叙事</div>
           <h3 class="clip-title">《收声》</h3>
           <div class="clip-meta">1280×720 / 58 秒 · MiniMax 配音 · 站内可直接播放</div>
           <p class="clip-desc">一个揣着录音机走夜城的人：城墙下推车、夜市蒸汽、铁皮屋顶的雨、老钟摆、暗房里的磁带、深夜车流，最后停在楼顶的风里。全片用「收声」把一座城市正在消失的声音串成一条线，收尾落在一句「也是收一段，正在消逝的时光」。</p>
@@ -518,7 +549,7 @@
           <div class="bar"><span>AIGC · 1080P</span><span>00:00:45</span></div>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 02 / 概念短片</div>
+          <div class="clip-no">AIGC 03 / 概念短片</div>
           <h3 class="clip-title">《有效期》</h3>
           <div class="clip-meta">1920×1080 / 45 秒 · MiniMax 旁白 · 185MB 走网盘观看</div>
           <p class="clip-desc">距离 11 月 20 日只剩两天，生命账户里剩 1200 点体验积分，可以兑换一次成功、一段财富，或者一个被改写的过去。把能选的都选过一遍之后，落点是那句「真正会过期的不是积分，是没被认真使用的时间」。</p>
@@ -535,7 +566,7 @@
                  aria-label="《神选》8bit 像素歌词 MV：SASIOVERLXRD 单曲选段，19 秒"></video>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 03 / 像素 MV</div>
+          <div class="clip-no">AIGC 04 / 像素 MV</div>
           <h3 class="clip-title">《神选》· 8bit 像素歌词 MV</h3>
           <div class="clip-meta">720×960 / 19 秒 / 14 场景 · 站内可直接播放</div>
           <p class="clip-desc">给 SASIOVERLXRD《神选》做的像素歌词 MV。选段 19 秒、8 句，切了 14 个场景——房间、小镇、舞台、山顶、车库、便利店、隧道、泳池、海岸、巷子、车里、旅馆、厨房、公路。全片用红作强调色，封面标题压在右下角，避开脸上的高光。</p>

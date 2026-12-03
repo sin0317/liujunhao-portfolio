@@ -245,6 +245,7 @@
   .frame.video{background:#000;box-shadow:0 1px 0 rgba(21,20,15,.04),0 18px 38px -22px rgba(21,20,15,.64)}
   .frame.video::before,.frame.video::after{display:none}
   .frame.video video{display:block;width:100%;height:100%;object-fit:cover;background:#000}
+  .frame.tall{aspect-ratio:9/16;max-width:340px}
   .frame.still{background:#000;box-shadow:0 1px 0 rgba(21,20,15,.04),0 18px 38px -22px rgba(21,20,15,.64)}
   .frame.still::before,.frame.still::after{display:none}
   .frame.still img{display:block;width:100%;height:100%;object-fit:cover}
@@ -262,6 +263,7 @@
   .clip-title{font-size:clamp(1.12rem,2.5vw,1.34rem);font-weight:800;margin:8px 0 6px;line-height:1.4}
   .clip-meta{font-family:var(--mono);font-size:12px;color:var(--faint);letter-spacing:.04em;margin-bottom:14px}
   .clip-desc{font-size:14px;color:var(--ink-2);line-height:1.8}
+  .clip-desc+.clip-desc{margin-top:10px}
   .clip-note{font-family:var(--mono);font-size:11px;color:var(--faint);letter-spacing:.02em;line-height:1.75;margin:-6px 0 14px;padding-left:9px;border-left:2px solid var(--accent-dim)}
   .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
   .tag{font-family:var(--mono);font-size:12px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);padding:4px 9px;border-radius:2px;background:rgba(251,249,244,.54)}
@@ -296,7 +298,7 @@
   .skill{font-family:var(--mono);font-size:12px;letter-spacing:.04em;color:var(--dim);border:1px solid var(--line);padding:7px 13px;border-radius:2px;background:rgba(251,249,244,.66);transition:border-color .2s,color .2s,transform .2s}
   .skill:hover{border-color:var(--accent-dim);color:var(--ink);transform:translateY(-1px)}
   .note{font-size:12.5px;color:var(--faint);margin-top:22px;line-height:1.8;max-width:72ch}
-  .note code{font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--panel);padding:1px 5px}
+  .note code,.clip-desc code{font-family:var(--mono);font-size:12px;color:var(--dim);background:var(--panel);padding:1px 5px}
 
   footer{
     margin-top:clamp(70px,10vw,116px);border-top:2px solid var(--ink);
@@ -491,9 +493,38 @@
     <section id="aigc" class="reveal">
       <div class="sec-head">
         <h2>AIGC Films<span class="en">GENERATED + SHOT</span></h2>
-        <span class="tc">REEL 02 / 03 CLIPS</span>
+        <span class="tc">REEL 02 / 04 CLIPS</span>
       </div>
-      <p class="sec-note">Jimeng / Kling / Coze generate the assets, live footage fills the rest, then everything is cut in Premiere and After Effects, with voice-over through MiniMax. Finished films and project files live in Baidu Netdisk.</p>
+      <p class="sec-note">Two kinds: made for a brand, and made for myself. The first has to land inside someone else's runtime, credit line and asset rules; the second I get to choose. Generation runs through Jimeng / Kling / Wan, then editing and sound in Premiere and After Effects, voice-over through MiniMax.</p>
+
+      <div class="group-head">
+        <span class="gh-label">BRAND FILM · QODER</span>
+        <span class="gh-line" aria-hidden="true"></span>
+        <span class="gh-note">VERTICAL 9:16 · OFFICIAL SIGN-OFF</span>
+      </div>
+
+      <article class="clip reveal">
+        <div class="frame video tall">
+          <video controls playsinline preload="metadata"
+                 poster="../works/qdaya-chuanyue-cover.jpg"
+                 src="../works/qdaya-chuanyue-1080p.mp4"
+                 aria-label="Crossing, a 30-second vertical brand film for Qoder: the Q-Duck mascot climbs out of an old CRT monitor into an office"></video>
+        </div>
+        <div class="clip-body">
+          <div class="clip-no">AIGC 01 / BRAND FILM</div>
+          <h3 class="clip-title">“Crossing” · Qoder brand film</h3>
+          <div class="clip-meta">1080×1920 / 30.0s / 900 frames · 7 shots · Wan 3.0 first-frame-to-video · plays on this page</div>
+          <p class="clip-desc">An old CRT lights up late at night and Q-Duck pushes out through the screen into the office: past rows of monitors still glowing, chased by a trail of like-bubbles, then up onto a Qoder keycap for a raised eyebrow and a thumbs-up. All seven shots were generated from first frames in Wan 3.0 — over 94% of the finished frames are pure generation, and there is no live-action footage anywhere in the 30 seconds.</p>
+          <p class="clip-desc">Sound took the longest. The BGM was generated with Suno 5 and then automated across three volume stages per shot; not one of the 20 sound effects came from a sample library — footsteps, the CRT's degauss hum and static bed, the rising bubble scale, keyboard clicks and whooshes were all synthesised with ffmpeg's <code>aevalsrc</code> / <code>anoisesrc</code> and placed across 36 cue points. Every cut was checked frame by frame, and the end card carries the official Qoder × Flova × Alibaba Cloud sign-off.</p>
+          <div class="tags"><span class="tag">Wan 3.0 first-frame</span><span class="tag">Event-level sound design</span><span class="tag">9:16 vertical</span><span class="tag">Solo end-to-end</span></div>
+        </div>
+      </article>
+
+      <div class="group-head">
+        <span class="gh-label">SELF-INITIATED</span>
+        <span class="gh-line" aria-hidden="true"></span>
+        <span class="gh-note">MY OWN BRIEF · NARRATIVE PRACTICE</span>
+      </div>
 
       <article class="clip reveal">
         <div class="frame video">
@@ -503,7 +534,7 @@
                  aria-label="Capturing Sound, an AIGC short following a recordist through the night city, 58 seconds"></video>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 01 / Sound-led story</div>
+          <div class="clip-no">AIGC 02 / Sound-led story</div>
           <h3 class="clip-title">《收声》· Capturing Sound</h3>
           <div class="clip-meta">1280×720 / 58s · MiniMax voice-over · Plays on this page</div>
           <p class="clip-desc">Someone walks the night city with a tape recorder: pushing a bike beneath the old city wall, the steam of a night market, rain on a tin roof, a slow pendulum clock, cassettes in the darkroom, late traffic, then the wind on the rooftop. Sound is the through-line — capturing it becomes a way of holding onto a stretch of time that is quietly disappearing.</p>
@@ -518,7 +549,7 @@
           <div class="bar"><span>AIGC · 1080P</span><span>00:00:45</span></div>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 02 / Concept short</div>
+          <div class="clip-no">AIGC 03 / Concept short</div>
           <h3 class="clip-title">《有效期》· Shelf Life</h3>
           <div class="clip-meta">1920×1080 / 45s · MiniMax narration · 185MB, watch on Netdisk</div>
           <p class="clip-desc">Two days before 20 November, a life account is down to 1,200 experience points — enough to redeem one success, one fortune, or one rewritten past. After trying every option, the film lands on a single line: what actually expires is not the points, but the time you never spent on purpose.</p>
@@ -535,7 +566,7 @@
                  aria-label="The Chosen, 8-bit pixel lyric video: a 19-second excerpt from SASIOVERLXRD, playing inline"></video>
         </div>
         <div class="clip-body">
-          <div class="clip-no">AIGC 03 / PIXEL MV</div>
+          <div class="clip-no">AIGC 04 / PIXEL MV</div>
           <h3 class="clip-title">“The Chosen” · 8-bit pixel lyric video</h3>
           <div class="clip-meta">720×960 / 19s / 14 scenes · plays inline</div>
           <p class="clip-desc">A pixel lyric video for SASIOVERLXRD's “The Chosen”. Nineteen seconds, eight lines, fourteen scenes — room, town, stage, hill, garage, store, tunnel, pool, shore, alley, car, hotel, kitchen, road. Red carries the whole film as its accent; the cover title sits bottom-right so it clears the highlight on the face.</p>
